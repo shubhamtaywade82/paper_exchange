@@ -118,6 +118,7 @@ module Exchange
         strike_price: attrs[:strike_price],
         expiry_date: attrs[:expiry_date],
         ltp: reference_price,
+        leverage: attrs[:leverage].to_i.clamp(1, 1000),
         context: attrs.fetch(:context, {})
       )
 
