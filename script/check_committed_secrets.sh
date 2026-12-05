@@ -24,7 +24,10 @@ set -uo pipefail
 
 pattern='(?<![0-9a-fA-F])(?!(?<=sha256:)[0-9a-fA-F]{64}(?![0-9a-fA-F]))[0-9a-fA-F]{16,}'
 
-git grep -InP "$pattern" -- . ':!Gemfile.lock' ':!*.sum' ':!diagrams/*' ':!docs/diagrams/*'
+# Vendored skill manifest checksums and placeholder doc SHAs match the 16+ hex pattern.
+git grep -InP "$pattern" -- . ':!Gemfile.lock' ':!*.sum' ':!diagrams/*' ':!docs/diagrams/*' \
+  ':!.agents/skills/.ruby-agent-skills/INSTALLATION.json' \
+  ':!.agents/skills/.ruby-agent-skills/patterns/rails/release-evidence.md'
 status=$?
 
 case "$status" in
