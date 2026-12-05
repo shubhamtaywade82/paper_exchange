@@ -5,7 +5,8 @@ module Api
     class ToolCallsController < BaseController
       # POST /api/mcp/tools/:tool_id/calls
       def create
-        arguments = params.fetch(:arguments, {}).permit!.to_h
+        raw_arguments = params[:arguments]
+        arguments = raw_arguments.is_a?(ActionController::Parameters) ? raw_arguments.to_unsafe_h : {}
         text = bridge.call_tool(params[:tool_id], arguments)
         render json: { name: params[:tool_id], result: parse_json(text) }, status: :created
       rescue *UNREACHABLE_ERRORS, ::MCP::OllamaBridge::Error => e
