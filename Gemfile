@@ -117,4 +117,4 @@ gem "ask-rails-harness-mcp", "~> 0.2.9", group: :development
 gem "yamine", group: :development
 
 # Standalone ActionMCP server for exposing read-only domain tools to AI clients
-gem "actionmcp", "~> 0.203"
+gem "actionmcp", "~> 0.204"
