@@ -29,6 +29,7 @@ module Projections
         return ZEROS unless account
 
         positions = PositionProjection.for_account(account_id)
+        open_positions_count = positions.count { |p| p[:net_quantity].to_f != 0 }
         unrealized = positions.sum { |p| p[:unrealized_pnl].to_f }
         realized = Ledger::Ledger.compute_realized_pnl(account_id)
         equity = Ledger::Ledger.compute_equity(account, unrealized)
@@ -47,7 +48,7 @@ module Projections
 
         {
           account_id: account_id,
-          positions_count: positions.size,
+          positions_count: open_positions_count,
           unrealized_pnl: unrealized.round(2),
           equity: equity.round(2),
           max_equity: max_equity.round(2),
