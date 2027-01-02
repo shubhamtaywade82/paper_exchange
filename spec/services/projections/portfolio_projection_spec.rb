@@ -47,4 +47,13 @@ RSpec.describe Projections::PortfolioProjection, type: :service do
     expect(summary[:max_equity]).to eq(100_000.0)
     expect(summary[:drawdown]).to eq(10.0)
   end
+
+  it 'excludes closed zero-quantity rows from positions_count' do
+    create(:paper_position, account_id: account_id, symbol: 'BTCUSDT', side: :long, quantity: 0, avg_price: 0, current_price: 60_000.0)
+    create(:paper_position, account_id: account_id, symbol: 'ETHUSDT', side: :short, quantity: 0.5, avg_price: 2_000.0, current_price: 2_000.0)
+
+    summary = described_class.summary(account_id)
+
+    expect(summary[:positions_count]).to eq(1)
+  end
 end

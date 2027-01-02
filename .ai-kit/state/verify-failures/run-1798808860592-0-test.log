@@ -1,0 +1,35 @@
+An error occurred while loading ./spec/controllers/rfe_acceptance_spec.rb. - Did you mean?
+                    rspec ./spec/controllers/api/ledger_controller_spec.rb
+
+Failure/Error: __send__(method, file)
+
+LoadError:
+  cannot load such file -- /home/nemesis/projects/apps/paper_exchange/spec/controllers/rfe_acceptance_spec.rb
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2144:in 'Kernel#load'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2144:in 'RSpec::Core::Configuration#load_file_handling_errors'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:1643:in 'block in RSpec::Core::Configuration#load_spec_files'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:1641:in 'Array#each'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:1641:in 'RSpec::Core::Configuration#load_spec_files'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:102:in 'RSpec::Core::Runner#setup'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:86:in 'RSpec::Core::Runner#run'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/exe/rspec:4:in '<top (required)>'
+# /home/nemesis/.rvm/rubies/ruby-4.0.6/lib/ruby/site_ruby/4.0.0/rubygems.rb:306:in 'Kernel#load'
+# /home/nemesis/.rvm/rubies/ruby-4.0.6/lib/ruby/site_ruby/4.0.0/rubygems.rb:306:in 'Gem.activate_and_load_bin_path'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/bin/rspec:25:in '<main>'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/bin/ruby_executable_hooks:22:in 'Kernel#eval'
+# /home/nemesis/.rvm/gems/ruby-4.0.6/bin/ruby_executable_hooks:22:in '<main>'
+# 
+#   Showing full backtrace because every line was filtered out.
+#   See docs for RSpec::Configuration#backtrace_exclusion_patterns and
+#   RSpec::Configuration#backtrace_inclusion_patterns for more information.
+No examples found.
+
+Finished in 0.00016 seconds (files took 2.94 seconds to load)
+0 examples, 0 failures, 1 error occurred outside of examples
+
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 63 / 4568 (1.37%)
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected

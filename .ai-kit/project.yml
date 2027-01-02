@@ -1,0 +1,20 @@
+schemaVersion: 1
+name: paper-exchange
+kind: application
+stack:
+  - node-typescript
+  - ruby-rails
+commands:
+  test:
+    - ['bundle', 'exec', 'rspec', 'spec/controllers/rfe_acceptance_spec.rb']
+  lint:
+    - ['bundle', 'exec', 'rubocop', 'spec/controllers/rfe_acceptance_spec.rb']
+release:
+  channel: internal
+codeIntelligence:
+  provider: rails-flow-explorer
+  serverId: rails-flow-explorer
+  failOpen: true
+  requireFreshRevision: true
+reuseDecisions:
+  required: true

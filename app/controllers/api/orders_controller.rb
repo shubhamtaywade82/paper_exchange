@@ -42,7 +42,7 @@ module Api
     rescue Ledger::InsufficientMarginError => e
       render_error(:payment_required, e.message)
     rescue => e
-      Rails.logger.error("[OrdersController#create] #{e.class}: #{e.message}")
+      Rails.logger.error("[OrdersController#create] #{e.class}: #{LogRedaction.redact(e.message)}")
       render_error(:internal_server_error, "Internal error")
     end
 

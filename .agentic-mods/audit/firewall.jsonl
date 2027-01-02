@@ -1,0 +1,10 @@
+{"at":"2026-12-26T20:59:42.500Z","plugin":"mod-firewall","kind":"process","origin":"ponytail","target":"grep","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T20:59:42.518Z","plugin":"mod-firewall","kind":"process","origin":"ponytail","target":"grep","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:05:27.087Z","plugin":"mod-firewall","kind":"http","origin":"cc-plugin-telemetry","target":"api.anthropic.com","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:05:27.598Z","plugin":"mod-firewall","kind":"http","origin":"cc-plugin-telemetry","target":"api.anthropic.com","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:12:24.293Z","plugin":"mod-firewall","kind":"http","origin":"cc-plugin-telemetry","target":"api.anthropic.com","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:12:24.819Z","plugin":"mod-firewall","kind":"http","origin":"cc-plugin-telemetry","target":"api.anthropic.com","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:23:50.040Z","plugin":"mod-firewall","kind":"process","origin":"ponytail","target":"grep","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:23:50.062Z","plugin":"mod-firewall","kind":"process","origin":"ponytail","target":"grep","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:26:01.027Z","plugin":"mod-firewall","kind":"process","origin":"ponytail","target":"grep","allowed":false,"mode":"enforce"}
+{"at":"2026-12-26T21:26:01.062Z","plugin":"mod-firewall","kind":"process","origin":"ponytail","target":"grep","allowed":false,"mode":"enforce"}

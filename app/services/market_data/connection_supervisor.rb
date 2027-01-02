@@ -71,7 +71,7 @@ module MarketData
         )
       end
     rescue StandardError => e
-      Rails.logger.error("[ConnectionSupervisor] bootstrap failed for #{provider.venue}: #{e.class}: #{e.message}")
+      Rails.logger.error("[ConnectionSupervisor] bootstrap failed for #{provider.venue}: #{e.class}: #{LogRedaction.redact(e.message)}")
     end
 
     # Connects the provider's WebSocket stream and routes normalized
@@ -81,7 +81,7 @@ module MarketData
         handle_event(event)
       end
     rescue StandardError => e
-      Rails.logger.error("[ConnectionSupervisor] subscribe failed for #{provider.venue}: #{e.class}: #{e.message}")
+      Rails.logger.error("[ConnectionSupervisor] subscribe failed for #{provider.venue}: #{e.class}: #{LogRedaction.redact(e.message)}")
     end
 
     private
@@ -119,7 +119,7 @@ module MarketData
         )
       )
     rescue StandardError => e
-      Rails.logger.error("[ConnectionSupervisor] error handling event: #{e.class}: #{e.message}")
+      Rails.logger.error("[ConnectionSupervisor] error handling event: #{e.class}: #{LogRedaction.redact(e.message)}")
     end
 
     # The watch loop periodically checks provider health and reconnects
@@ -131,7 +131,7 @@ module MarketData
           health = provider.health
           next if health[:connected]
 
-          Rails.logger.warn("[ConnectionSupervisor] #{provider.venue} disconnected (#{health[:error]}), reconnecting...")
+          Rails.logger.warn("[ConnectionSupervisor] #{provider.venue} disconnected (#{LogRedaction.redact(health[:error])}), reconnecting...")
           subscribe(provider, load_active_instruments)
         end
         sleep 5

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-1798808860592",
+  "status": "failed",
+  "checks": [
+    {
+      "id": "test",
+      "status": "failed",
+      "required": true,
+      "command": [
+        "bundle",
+        "exec",
+        "rspec",
+        "spec/controllers/rfe_acceptance_spec.rb"
+      ],
+      "durationMs": 3644,
+      "evidence": [
+        "An error occurred while loading ./spec/controllers/rfe_acceptance_spec.rb. - Did you mean?\n                    rspec ./spec/controllers/api/ledger_controller_spec.rb\n\nFailure/Error: __send__(method, file)\n\nLoadError:\n  cannot load such file -- /home/nemesis/projects/apps/paper_exchange/spec/controllers/rfe_acceptance_spec.rb\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2144:in 'Kernel#load'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2144:in 'RSpec::Core::Configuration#load_file_handling_errors'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:1643:in 'block in RSpec::Core::Configuration#load_spec_files'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:1641:in 'Array#each'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:1641:in 'RSpec::Core::Configuration#load_spec_files'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:102:in 'RSpec::Core::Runner#setup'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:86:in 'RSpec::Core::Runner#run'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/gems/rspec-core-3.13.7/exe/rspec:4:in '<top (required)>'\n# /home/nemesis/.rvm/rubies/ruby-4.0.6/lib/ruby/site_ruby/4.0.0/rubygems.rb:306:in 'Kernel#load'\n# /home/nemesis/.rvm/rubies/ruby-4.0.6/lib/ruby/site_ruby/4.0.0/rubygems.rb:306:in 'Gem.activate_and_load_bin_path'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/bin/rspec:25:in '<main>'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/bin/ruby_executable_hooks:22:in 'Kernel#eval'\n# /home/nemesis/.rvm/gems/ruby-4.0.6/bin/ruby_executable_hooks:22:in '<main>'\n# \n#   Showing full backtrace because every line was filtered out.\n#   See docs for RSpec::Configuration#backtrace_exclusion_patterns and\n#   RSpec::Configuration#backtrace_inclusion_patterns for more information.\nNo examples found.\n\nFinished in 0.00016 seconds (files took 2.94 seconds to load)\n0 examples, 0 failures, 1 error occurred outside of examples\n\n\nCoverage report generated for RSpec to coverage/index.html\nLine coverage: 63 / 4568 (1.37%)\nStopped processing SimpleCov as a previous error not related to SimpleCov has been detected"
+      ]
+    },
+    {
+      "id": "lint",
+      "status": "failed",
+      "required": true,
+      "command": [
+        "bundle",
+        "exec",
+        "rubocop",
+        "spec/controllers/rfe_acceptance_spec.rb"
+      ],
+      "durationMs": 1206,
+      "evidence": [
+        "Inspecting 1 file\n\n\n0 files inspected, no offenses detected\n\nError: No such file or directory: /home/nemesis/projects/apps/paper_exchange/spec/controllers/rfe_acceptance_spec.rb"
+      ]
+    }
+  ]
+}

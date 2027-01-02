@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"run-1798808860592-verify","occurredAt":"2027-01-01T13:07:40.596Z","runId":"run-1798808860592","taskType":"verify","outcome":"failed","stacks":["node-typescript","ruby-rails"],"affectedFiles":[],"ruleViolations":[],"verification":{"passed":0,"failed":2,"skipped":0},"durationMs":4850}

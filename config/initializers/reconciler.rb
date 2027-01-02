@@ -26,6 +26,6 @@ Rails.application.config.after_initialize do
             "stale wallet state (#{e.class}: #{e.message}). Inspect the ledger " \
             "and re-run Ledger::Reconciler.call once the cause is resolved."
     end
-    Rails.logger.error("[Reconciler] boot reconciliation failed: #{e.message}")
+    Rails.logger.error("[Reconciler] boot reconciliation failed: #{LogRedaction.redact(e.message)}")
   end
 end

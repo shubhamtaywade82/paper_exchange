@@ -39,7 +39,7 @@ module Api
       # JSON envelope so the agent never gets an HTML error page.
       raise e if Rails.env.test?
 
-      Rails.logger.error("[#{self.class.name}] #{e.class}: #{e.message}\n#{e.backtrace.first(5).join("\n")}")
+      Rails.logger.error("[#{self.class.name}] #{e.class}: #{LogRedaction.redact(e.message)}\n#{e.backtrace.first(5).join("\n")}")
       render_error(:internal_server_error, "Internal error")
     end
 

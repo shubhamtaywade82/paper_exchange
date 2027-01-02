@@ -53,7 +53,7 @@ module Exchange
         evaluate_order(order, quote)
       end
     rescue StandardError => e
-      Rails.logger.error("[MatchingWorker] error processing tick for #{event&.symbol}: #{e.class}: #{e.message}")
+      Rails.logger.error("[MatchingWorker] error processing tick for #{event&.symbol}: #{e.class}: #{LogRedaction.redact(e.message)}")
     end
 
     private
@@ -106,7 +106,7 @@ module Exchange
       # A raced close or a concurrent fill — the order is no longer fillable.
       nil
     rescue StandardError => e
-      Rails.logger.error("[MatchingWorker] error evaluating order #{order.id}: #{e.class}: #{e.message}")
+      Rails.logger.error("[MatchingWorker] error evaluating order #{order.id}: #{e.class}: #{LogRedaction.redact(e.message)}")
     end
 
     # Computes the fill price for an order given the current quote. Returns

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-# #18: public/api-docs/openapi.yaml documents the response shapes the trading
+# #18: config/api-docs/openapi.yaml documents the response shapes the trading
 # agent codes against. Each example compares the live response's keys with the
 # documented 200 example, so a key that is missing or undocumented fails the
 # build. The docs and the code cannot drift apart silently.
@@ -17,7 +17,7 @@ RSpec.describe 'OpenAPI response contract (#18)', type: :request do
   before { create(:account, account_id: account_id, margin: 10_000.0, currency: 'USDT') }
 
   def documented_example(path)
-    doc = YAML.safe_load_file(Rails.root.join('public/api-docs/openapi.yaml'), aliases: true, permitted_classes: [ Date, Time, Symbol ])
+    doc = YAML.safe_load_file(Rails.root.join('config/api-docs/openapi.yaml'), aliases: true, permitted_classes: [ Date, Time, Symbol ])
     example = doc.dig('paths', path, 'get', 'responses', '200', 'content', 'application/json', 'example')
     raise "no documented 200 example for GET #{path}" if example.nil?
 

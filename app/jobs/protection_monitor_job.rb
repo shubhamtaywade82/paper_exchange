@@ -37,7 +37,7 @@ class ProtectionMonitorJob < ApplicationJob
 
     trigger_close(protection, position, price)
   rescue StandardError => e
-    Rails.logger.error("[ProtectionMonitor] error evaluating protection #{protection.id}: #{e.class}: #{e.message}")
+    Rails.logger.error("[ProtectionMonitor] error evaluating protection #{protection.id}: #{e.class}: #{LogRedaction.redact(e.message)}")
   end
 
   # The price a protection is evaluated on is the one it declares (I3). The

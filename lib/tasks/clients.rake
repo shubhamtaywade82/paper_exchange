@@ -8,7 +8,7 @@ namespace :clients do
     desc "Generate Ruby Contractful client"
     task ruby: :environment do
       require "contractful/contract/openapi_import"
-      spec_path = Rails.root.join("public/api-docs/openapi.yaml").to_s
+      spec_path = Rails.root.join("config/api-docs/openapi.yaml").to_s
       out_dir = Rails.root.join("clients/ruby")
       FileUtils.mkdir_p(out_dir)
 
@@ -23,7 +23,7 @@ namespace :clients do
 
     desc "Generate TypeScript Contractful client"
     task ts: :environment do
-      spec_path = Rails.root.join("public/api-docs/openapi.yaml").to_s
+      spec_path = Rails.root.join("config/api-docs/openapi.yaml").to_s
       out_dir = Rails.root.join("clients/ts").to_s
       FileUtils.mkdir_p(out_dir)
 

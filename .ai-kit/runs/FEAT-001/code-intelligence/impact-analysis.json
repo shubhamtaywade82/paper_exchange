@@ -1,0 +1,64 @@
+{
+  "provenance": {
+    "repository": "62a97d094b4b",
+    "revision": "791dca2+dirty.25f7ed4e",
+    "dirty": true,
+    "dirtyHash": "25f7ed4e",
+    "generatedAt": "2026-12-24T01:50:12.573Z",
+    "stale": false,
+    "sources": [
+      "rails-flow-explorer"
+    ]
+  },
+  "changedFiles": [
+    ".agentic-mods/config.json",
+    ".ai-kit/journal/feature-runs/FEAT-001.anchor.json",
+    ".ai-kit/journal/feature-runs/FEAT-001.jsonl",
+    ".ai-kit/journal/feature-runs/REV-001.anchor.json",
+    ".ai-kit/journal/feature-runs/REV-001.jsonl",
+    ".ai-kit/project.yml",
+    ".ai-kit/runs/FEAT-001/code-intelligence/impact-analysis.json",
+    ".ai-kit/state/external-mcp/executions.jsonl",
+    ".ai-kit/state/feature-runs/FEAT-001.json",
+    ".ai-kit/state/feature-runs/FEAT-001.json.checkpoint",
+    ".ai-kit/state/review-runs/REV-001.json",
+    ".amk-project.json",
+    "docs/plans/FEAT-001/criteria-lock.json",
+    "docs/plans/FEAT-001/plan.json",
+    "docs/specifications/features/FEAT-001/CLARIFICATION-EXEMPT.json",
+    "docs/specifications/features/FEAT-001/SPEC.md",
+    "spec/controllers/rfe_acceptance_spec.rb"
+  ],
+  "matchedSymbols": [],
+  "invocationCallers": {
+    "direct": [],
+    "transitive": []
+  },
+  "dataDependencies": [],
+  "relatedTests": [],
+  "unverifiedRisks": [
+    "Dynamic dispatch (public_send / send / metaprogramming) cannot be verified by static extraction alone.",
+    "Runtime-only conditional callbacks and observed execution order require test or runtime trace verification.",
+    "Callers are inferred from static analysis and may be incomplete: references the analysis did not resolve are absent, so an empty list is not proof that nothing depends on this symbol.",
+    "This is static source analysis, not a runtime trace.",
+    "Accessor-only dependencies, such as an object reached through an association, are not verified.",
+    "Dynamic dispatch and computed constant names are not resolved.",
+    "Concern, callback and mixin relationships are not verified by this scan.",
+    "Transitive callers come from the provider graph and are not verified against source."
+  ],
+  "textualReferences": [],
+  "callerVerification": {
+    "status": "skipped",
+    "reason": "no changed symbol is a Ruby constant",
+    "confirmed": 0,
+    "unverified": 0,
+    "addedFromSource": 0,
+    "limitations": [
+      "This is static source analysis, not a runtime trace.",
+      "Accessor-only dependencies, such as an object reached through an association, are not verified.",
+      "Dynamic dispatch and computed constant names are not resolved.",
+      "Concern, callback and mixin relationships are not verified by this scan.",
+      "Transitive callers come from the provider graph and are not verified against source."
+    ]
+  }
+}

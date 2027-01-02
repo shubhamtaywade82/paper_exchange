@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runId": "REV-001",
+  "stage": "collect",
+  "baseRef": "HEAD",
+  "headRef": "WORKING_TREE",
+  "revision": "791dca25484b4da3c2dec2f75868c9c14b85a403",
+  "files": [
+    ".agentic-mods/config.json",
+    ".ai-kit/project.yml",
+    ".amk-project.json"
+  ],
+  "scannerRuns": [],
+  "findings": [],
+  "createdAt": "2026-12-23T09:16:35.789Z",
+  "updatedAt": "2026-12-23T09:16:35.789Z"
+}

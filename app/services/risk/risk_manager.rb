@@ -32,7 +32,7 @@ module Risk
         events = results.select { |r| r.is_a?(Symbol) && r.to_s.end_with?("_REJECTED") }
         events.empty? ? [ results, nil ] : [ [], events ]
       rescue => ex
-        Rails.logger.error("[RiskManager] risk evaluation failed — failing CLOSED: #{ex.class}: #{ex.message}")
+        Rails.logger.error("[RiskManager] risk evaluation failed — failing CLOSED: #{ex.class}: #{LogRedaction.redact(ex.message)}")
         [ [], [ :RISK_EVALUATION_ERROR_REJECTED ] ]
       end
     end

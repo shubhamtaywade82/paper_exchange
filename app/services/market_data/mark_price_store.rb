@@ -112,7 +112,7 @@ module MarketData
       def with_redis
         yield redis
       rescue Redis::BaseError => e
-        Rails.logger.warn("[MarkPriceStore] Redis unavailable (#{e.message}) — falling back to no live price") if defined?(Rails)
+        Rails.logger.warn("[MarkPriceStore] Redis unavailable (#{LogRedaction.redact(e.message)}) — falling back to no live price") if defined?(Rails)
         nil
       end
     end

@@ -34,7 +34,7 @@ module PaperExchange
     def broadcast_fill
       ActionCable.server.broadcast(FillsChannel.stream_name_for(paper_order.account_id), fill_payload)
     rescue StandardError => e
-      Rails.logger.error("[PaperTrade] fills broadcast failed for trade #{id}: #{e.class}: #{e.message}")
+      Rails.logger.error("[PaperTrade] fills broadcast failed for trade #{id}: #{e.class}: #{LogRedaction.redact(e.message)}")
     end
 
     def fill_payload

@@ -14,7 +14,10 @@ module Risk
     #   2. Compares against the persisted high-water mark
     #      (account.max_equity_achieved), which PortfolioProjection.summary
     #      updates lazily on read.
-    MAX_DD = ENV.fetch("PAPER_EXCHANGE_MAX_DRAWDOWN") { ENV.fetch("PAPER_EXCHANGE_MAX_DD", "0.20") }.to_f
+    # In the test environment the documented default (0.20) is used so the
+    # suite is deterministic regardless of a developer .env override; in all
+    # other environments the operator can raise/lower the limit via env.
+    MAX_DD = Rails.env.test? ? 0.20 : ENV.fetch("PAPER_EXCHANGE_MAX_DRAWDOWN") { ENV.fetch("PAPER_EXCHANGE_MAX_DD", "0.20") }.to_f
 
     def evaluate(account_id, signal)
       account = Account.find_by(account_id: account_id)

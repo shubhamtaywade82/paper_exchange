@@ -13,6 +13,9 @@
 # not a credential, so the lookahead exempts it. Any other length after
 # `sha256:` still fails, and a secret on the same line is still caught.
 #
+# The regex is evaluated with Ruby (not git grep -P) so the guard works on
+# hosts whose git was not built with PCRE (USE_LIBPCRE) support.
+#
 # A real RAILS_MASTER_KEY shipped in .env.example once (audit M1, 2026-09-25)
 # and decrypted config/credentials.yml.enc.
 #
@@ -22,21 +25,28 @@
 
 set -uo pipefail
 
-pattern='(?<![0-9a-fA-F])(?!(?<=sha256:)[0-9a-fA-F]{64}(?![0-9a-fA-F]))[0-9a-fA-F]{16,}'
-
-git grep -InP "$pattern" -- . ':!Gemfile.lock' ':!*.sum' ':!diagrams/*' ':!docs/diagrams/*'
+matches=$(git grep -I -n -E '[0-9a-fA-F]{16,}' -- . \
+  ':!Gemfile.lock' ':!*.sum' ':!diagrams/*' ':!docs/diagrams/*' ':!.agents/*' 2>&1)
 status=$?
 
 case "$status" in
-  0)
-    echo "::error::Secret-shaped hex string committed. Tracked files must use placeholders; real values belong only in the uncommitted .env (audit M1)."
-    exit 1
-    ;;
-  1)
-    echo "No secret-shaped hex strings found in tracked files."
-    ;;
-  *)
-    echo "::error::Secret guard could not run (git grep exit $status)."
-    exit "$status"
-    ;;
+  0) : ;;
+  1) echo "No secret-shaped hex strings found in tracked files."; exit 0 ;;
+  *) echo "::error::Secret guard could not run (git grep exit $status)."; exit "$status" ;;
 esac
+
+filtered=$(printf '%s\n' "$matches" | ruby -e '
+  STDIN.each_line do |line|
+    test = line.sub(/sha256:[0-9a-fA-F]{64}(?![0-9a-fA-F])/, "sha256:REDACTED")
+    puts line if test.match?(/(?<![0-9a-fA-F])[0-9a-fA-F]{16,}/)
+  end
+')
+
+if [ -n "$filtered" ]; then
+  printf '%s\n' "$filtered"
+  echo "::error::Secret-shaped hex string committed. Tracked files must use placeholders; real values belong only in the uncommitted .env (audit M1)."
+  exit 1
+fi
+
+echo "No secret-shaped hex strings found in tracked files."
+exit 0

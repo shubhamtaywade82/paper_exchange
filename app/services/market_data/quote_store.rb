@@ -117,7 +117,7 @@ module MarketData
       def with_redis
         yield redis
       rescue Redis::BaseError => e
-        Rails.logger.warn("[QuoteStore] Redis unavailable (#{e.message})") if defined?(Rails)
+        Rails.logger.warn("[QuoteStore] Redis unavailable (#{LogRedaction.redact(e.message)})") if defined?(Rails)
         nil
       end
 

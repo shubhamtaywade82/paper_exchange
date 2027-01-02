@@ -78,7 +78,7 @@ module MarketData
       def with_redis
         yield redis
       rescue Redis::BaseError => e
-        Rails.logger.warn("[TickProcessor] Redis unavailable (#{e.message}) — tick stream skipped") if defined?(Rails)
+        Rails.logger.warn("[TickProcessor] Redis unavailable (#{LogRedaction.redact(e.message)}) — tick stream skipped") if defined?(Rails)
         nil
       end
     end

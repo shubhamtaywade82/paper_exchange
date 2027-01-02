@@ -1,0 +1,49 @@
+{
+  "guard": {
+    "confirmTier": "button"
+  },
+  "evidence": {
+    "required": [
+      "test",
+      "lint"
+    ],
+    "commands": {
+      "test": [
+        [
+          "bundle",
+          "exec",
+          "rspec"
+        ]
+      ],
+      "lint": [
+        [
+          "bundle",
+          "exec",
+          "rubocop"
+        ]
+      ]
+    },
+    "maxAgeMinutes": 30,
+    "gateMode": "enforce",
+    "strength": {
+      "required": false
+    }
+  },
+  "contract": {
+    "mode": "enforce"
+  },
+  "architecture": {
+    "mode": "enforce",
+    "layers": []
+  },
+  "firewall": {
+    "mode": "enforce",
+    "allowHosts": [],
+    "allowProcesses": [
+      "git",
+      "bundle",
+      "rspec",
+      "rubocop"
+    ]
+  }
+}
